@@ -1,6 +1,6 @@
 #!/bin/bash
 # 状态栏（两行）
-# 第1行：模型 │ 上下文 │ 5小时用量 │ 7天用量
+# 第1行：模型和强度 │ 上下文 │ 5小时用量 │ 7天用量
 # 第2行：本会话累计 Token │ 花费 │ 会话时长
 input=$(cat)
 [ -n "$CLAUDE_STATUSLINE_DEBUG" ] && echo "$input" > /tmp/claude-statusline-last.json
@@ -33,8 +33,12 @@ def left(ts):
 l1, l2 = [], []
 
 model = (d.get("model") or {}).get("display_name")
+# 强度：模型不支持时没有这个字段，就不显示；遇到新档位原样显示
+lv = (d.get("effort") or {}).get("level")
+EFFORT = {"low": "低", "medium": "中", "high": "高", "xhigh": "超高", "max": "最高"}
 if model:
-    l1.append(f"\033[36m{model}{R}")
+    eff = f" 强度{EFFORT.get(lv, lv)}" if lv else ""
+    l1.append(f"\033[36m{model}{eff}{R}")
 
 cw = d.get("context_window") or {}
 cp = cw.get("used_percentage")
