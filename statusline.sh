@@ -33,11 +33,10 @@ def left(ts):
 l1, l2 = [], []
 
 model = (d.get("model") or {}).get("display_name")
-# 强度：模型不支持时没有这个字段，就不显示；遇到新档位原样显示
+# 强度：模型不支持时没有这个字段，就不显示
 lv = (d.get("effort") or {}).get("level")
-EFFORT = {"low": "低", "medium": "中", "high": "高", "xhigh": "超高", "max": "最高"}
 if model:
-    eff = f" 强度{EFFORT.get(lv, lv)}" if lv else ""
+    eff = f" {lv}" if lv else ""
     l1.append(f"\033[36m{model}{eff}{R}")
 
 cw = d.get("context_window") or {}
